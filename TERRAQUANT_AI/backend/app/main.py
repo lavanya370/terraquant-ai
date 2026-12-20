@@ -16,7 +16,12 @@ from app.db.database import SessionLocal
 from app.db.seed import init_db_and_seed
 
 
-FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+# Frontend production build directory
+FRONTEND_DIST = (
+    Path(__file__).resolve().parent.parent.parent
+    / "frontend"
+    / "dist"
+)
 
 
 @asynccontextmanager
@@ -26,10 +31,12 @@ async def lifespan(_app: FastAPI):
         init_db_and_seed(db)
     finally:
         db.close()
+
     yield
 
 
 def create_app() -> FastAPI:
+
     application = FastAPI(
         title=settings.app_name,
         description=(
@@ -40,6 +47,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
+    # CORS Configuration
     application.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -48,21 +56,27 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    # Backend API Routes
     application.include_router(health_router, prefix="/api")
     application.include_router(auth_router, prefix="/api")
     application.include_router(locations_router, prefix="/api")
     application.include_router(analysis_router, prefix="/api")
     application.include_router(ml_router, prefix="/api")
 
-    if (FRONTEND_DIST / "assets").is_dir():
+    # Serve Frontend Assets
+    assets_directory = FRONTEND_DIST / "assets"
+
+    if assets_directory.is_dir():
         application.mount(
             "/assets",
-            StaticFiles(directory=FRONTEND_DIST / "assets"),
+            StaticFiles(directory=assets_directory),
             name="assets",
         )
 
+    # Main Frontend Page
     @application.get("/", include_in_schema=False)
     async def root():
+
         index_file = FRONTEND_DIST / "index.html"
 
         if index_file.is_file():
@@ -73,17 +87,32 @@ def create_app() -> FastAPI:
             "tagline": "Predict Pollution. Prevent Destruction.",
             "health": "/api/health",
             "docs": "/docs",
+            "error": "Frontend build not found",
         }
 
+    # React Router Support
     @application.get("/{full_path:path}", include_in_schema=False)
     async def serve_frontend(full_path: str):
+
         if full_path.startswith("api/"):
-            raise HTTPException(status_code=404, detail="Not Found")
+            raise HTTPException(
+                status_code=404,
+                detail="API endpoint not found",
+            )
 
-        requested_file = (FRONTEND_DIST / full_path).resolve()
+        frontend_root = FRONTEND_DIST.resolve()
+        requested_file = (
+            FRONTEND_DIST / full_path
+        ).resolve()
 
-        if FRONTEND_DIST.resolve() not in requested_file.parents:
-            raise HTTPException(status_code=404, detail="Not Found")
+        if (
+            requested_file != frontend_root
+            and frontend_root not in requested_file.parents
+        ):
+            raise HTTPException(
+                status_code=404,
+                detail="Not Found",
+            )
 
         if requested_file.is_file():
             return FileResponse(requested_file)
@@ -93,7 +122,10 @@ def create_app() -> FastAPI:
         if index_file.is_file():
             return FileResponse(index_file)
 
-        raise HTTPException(status_code=404, detail="Frontend not built")
+        raise HTTPException(
+            status_code=404,
+            detail="Frontend not built",
+        )
 
     return application
 
