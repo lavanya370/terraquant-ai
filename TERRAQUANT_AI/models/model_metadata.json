@@ -1,0 +1,85 @@
+{
+  "modelName": "RandomForestRegressor",
+  "artifactFile": "tn_groundwater_tds_model.joblib",
+  "trainedAt": "2026-12-20T08:32:38.184969+00:00",
+  "target": "tds_mg_l",
+  "targetLabel": "Groundwater Total Dissolved Solids (TDS, mg/L)",
+  "unit": "mg/L",
+  "features": [
+    "ph",
+    "nitrate_mg_l",
+    "fluoride_mg_l",
+    "chloride_mg_l",
+    "sulphate_mg_l",
+    "total_hardness_mg_l",
+    "calcium_mg_l",
+    "magnesium_mg_l",
+    "sodium_mg_l",
+    "potassium_mg_l"
+  ],
+  "leakagePrevention": "ec_us_cm intentionally excluded; median imputer fit only on training split.",
+  "datasetSource": "NWDP / Tamil Nadu SW GW Groundwater Quality (1972-2025)",
+  "datasetOrigin": "public_verified",
+  "totalRowsUsed": 3809,
+  "trainRows": 3047,
+  "testRows": 762,
+  "selectedMetrics": {
+    "mae_mg_l": 42.43,
+    "rmse_mg_l": 97.28,
+    "r2": 0.9882
+  },
+  "allModelEvaluations": {
+    "RandomForestRegressor": {
+      "mae_mg_l": 42.43,
+      "rmse_mg_l": 97.28,
+      "r2": 0.9882
+    },
+    "XGBRegressor": {
+      "mae_mg_l": 37.18,
+      "rmse_mg_l": 116.74,
+      "r2": 0.9829
+    }
+  },
+  "featureImportances": [
+    {
+      "feature": "chloride_mg_l",
+      "importance": 0.5048
+    },
+    {
+      "feature": "sodium_mg_l",
+      "importance": 0.4322
+    },
+    {
+      "feature": "sulphate_mg_l",
+      "importance": 0.0234
+    },
+    {
+      "feature": "total_hardness_mg_l",
+      "importance": 0.0213
+    },
+    {
+      "feature": "nitrate_mg_l",
+      "importance": 0.0052
+    },
+    {
+      "feature": "magnesium_mg_l",
+      "importance": 0.0046
+    },
+    {
+      "feature": "potassium_mg_l",
+      "importance": 0.0037
+    },
+    {
+      "feature": "calcium_mg_l",
+      "importance": 0.0023
+    },
+    {
+      "feature": "fluoride_mg_l",
+      "importance": 0.0017
+    },
+    {
+      "feature": "ph",
+      "importance": 0.0009
+    }
+  ]
+}

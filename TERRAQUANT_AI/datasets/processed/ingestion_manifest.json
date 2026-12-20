@@ -1,0 +1,112 @@
+{
+  "ingestedAt": "2026-12-20T10:39:29.030979+00:00",
+  "databaseSummary": {
+    "verifiedWaterRecords": 4891,
+    "verifiedSoilRecords": 20662,
+    "verifiedAirRecords": 25191
+  },
+  "datasets": [
+    {
+      "rawFile": "TN_Groundwater_Quality_NWDP.geojson",
+      "processedFile": "tn_groundwater_verified.csv",
+      "source": "National Water Data Portal (NWDP) \u2014 Tamil Nadu Groundwater Quality",
+      "sourceUrl": "https://data.bharatlas.com/water/tn-groundwater-quality/TN_Groundwater_Quality.327f29ba.geojson",
+      "rawRows": 3828,
+      "verifiedRows": 3822,
+      "droppedInvalidCoordinates": 6,
+      "districtsCovered": 38,
+      "taluksCovered": 184,
+      "dateRange": {
+        "min": "1972-01-01",
+        "max": "2025-07-09"
+      },
+      "heavyMetalsAvailable": false,
+      "note": "Contains physicochemical ions (pH, TDS, EC, NO3, F, Cl, SO4, Hardness, Ca, Mg, Na, K). Heavy metals (Pb, As, Cd, Hg, Cr) are not present in this dataset."
+    },
+    {
+      "rawFile": "CPCB_Surface_Water_Quality_NWDP.geojson",
+      "processedFile": "tn_cpcb_surface_water_verified.csv",
+      "source": "Central Pollution Control Board (CPCB) Water Quality via NWDP",
+      "sourceUrl": "https://data.bharatlas.com/water/cpcb-surface-water-quality/CPCB_Surface_Water_Quality.5b2c1f7b.geojson",
+      "rawIndiaRows": 3826,
+      "rawTamilNaduRows": 126,
+      "verifiedTamilNaduRows": 121,
+      "droppedInvalidCoordinates": 5,
+      "nonNullHeavyMetals": {
+        "lead": 0,
+        "arsenic": 0,
+        "cadmium": 1,
+        "mercury": 0,
+        "chromium": 3,
+        "iron": 5,
+        "zinc": 6
+      }
+    },
+    {
+      "rawFile": "CGWB_GW_Quality_2023.geojson",
+      "processedFile": "tn_cgwb_2023_verified.csv",
+      "source": "Central Ground Water Board (CGWB) Ground Water Quality Report 2023",
+      "sourceUrl": "https://cgwb.gov.in/en/ground-water-quality",
+      "mirrorUrl": "https://data.bharatlas.com/water/gw-quality-cgwb-2023/CGWB_GW_Quality_2023.cd5cd4b8.geojson",
+      "rawTamilNaduRows": 916,
+      "verifiedTamilNaduRows": 906,
+      "droppedInvalidCoordinates": 10,
+      "districtsCovered": 31,
+      "nonNullUraniumPpb": 905,
+      "nonNullIron": 0,
+      "nonNullArsenic": 0,
+      "dateRange": {
+        "min": "2023",
+        "max": "2023"
+      }
+    },
+    {
+      "rawFile": "CWC_River_Water_Quality.geojson",
+      "processedFile": "tn_cwc_river_verified.csv",
+      "source": "Central Water Commission (CWC) River Water Quality via NWDP",
+      "sourceUrl": "https://nwdp.nwic.gov.in/",
+      "mirrorUrl": "https://data.bharatlas.com/water/cwc-river-water-quality/CWC_River_Water_Quality.dbb908a9.geojson",
+      "rawTamilNaduRows": 43,
+      "verifiedTamilNaduRows": 42,
+      "droppedInvalidCoordinates": 1,
+      "heavyMetalsAvailable": false
+    },
+    {
+      "rawFile": "tn_slusi_soil_health_raw.csv",
+      "processedFile": "tn_soil_health_verified.csv",
+      "source": "Soil & Land Use Survey of India (SLUSI) \u2014 Soil Health Card (Ministry of Agriculture)",
+      "sourceUrl": "https://soilhealth.dac.gov.in/",
+      "mirrorUrl": "https://data.bharatlas.com/agriculture/slusi-soil-health/SLUSI_SHC.0474b3f4.parquet",
+      "verifiedTamilNaduRows": 20662,
+      "districtsCovered": 38,
+      "tehsilsCovered": 294,
+      "cycles": [
+        "2015-17",
+        "2017-19"
+      ]
+    },
+    {
+      "rawFiles": [
+        "cpcb_daily_air_quality.csv.zip",
+        "cpcb_daily_station_aqi.csv.zip"
+      ],
+      "processedFile": "tn_cpcb_air_daily_verified.csv",
+      "source": "Central Pollution Control Board (CPCB) & TNPCB CAAQMS Repository",
+      "sourceUrl": "https://airquality.cpcb.gov.in/ccr/repository/data",
+      "mirrorUrl": "https://github.com/Vonter/india-cpcb-aqi/releases/tag/dataset",
+      "verifiedTamilNaduRowsCsv": 54156,
+      "importedToDatabaseFrom2024": 25191,
+      "stationsCovered": 37,
+      "districtsCovered": 26,
+      "dateRange": {
+        "min": "2009-03-01",
+        "max": "2026-12-16"
+      }
+    }
+  ],
+  "boundaries": {
+    "districts": "TN_Districts.geojson (38 polygons)",
+    "subdistricts": "TN_Subdistricts.geojson (216 polygons)",
+    "source": "datta07/INDIAN-SHAPEFILES (Census/LGD baseline)"
+  }
+}

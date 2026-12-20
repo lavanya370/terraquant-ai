@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-graphite: #111b23;
+  --color-sidebar: #15232c;
+  --color-charcoal: #1b2b34;
+  --color-charcoal-2: #223740;
+  --color-teal-deep: #159f91;
+  --color-teal-hover: #128b7f;
+  --color-cyan-muted: #62bbd0;
+  --color-ink: #e5eef0;
+  --color-ink-muted: #a8b8be;
+  --color-amber-restrained: #c9923b;
+  --color-red-restrained: #c45d5d;
+  --color-emerald-restrained: #2d9c7d;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    background-color: #111b23;
+    color: #e5eef0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a404c #111b23;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #111b23;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #2a404c;
+    border-radius: 9999px;
+    border: 2px solid #111b23;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #365260;
+  }
+}
+
+/* Layered charcoal card surface */
+.tq-card {
+  background-color: #1b2b34;
+  border: 1px solid rgba(168, 184, 190, 0.14);
+  box-shadow:
+    0 1px 0 rgba(229, 238, 240, 0.03) inset,
+    0 10px 28px -18px rgba(7, 13, 18, 0.72);
+}
+
+.tq-card-secondary {
+  background-color: #223740;
+  border: 1px solid rgba(168, 184, 190, 0.14);
+}
+
+.tq-card-hover {
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.tq-card-hover:hover {
+  border-color: rgba(98, 187, 208, 0.34);
+  background-color: #1f313b;
+}
+
+/* Dark blue-grey sidebar */
+.tq-sidebar {
+  background-color: #15232c;
+  border-right: 1px solid rgba(168, 184, 190, 0.12);
+}
+
+/* Subtle topographic contour lines + geographic coordinate grid */
+.tq-topo-canvas {
+  background-color: #111b23;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Cg fill='none' stroke='%2362BBD0' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-40 80 C80 40, 170 130, 290 95 C410 60, 500 20, 680 75'/%3E%3Cpath d='M-40 120 C90 85, 190 175, 310 130 C430 85, 520 65, 680 120'/%3E%3Cpath d='M-40 165 C100 130, 210 215, 340 175 C460 138, 535 120, 680 170'/%3E%3Cpath d='M-40 220 C110 185, 225 265, 355 225 C470 190, 550 175, 680 225'/%3E%3Cpath d='M-40 275 C115 245, 240 315, 375 275 C485 242, 560 230, 680 275'/%3E%3Cpath d='M-40 325 C120 300, 255 355, 400 320 C510 292, 575 288, 680 325'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(to right, rgba(98, 187, 208, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(98, 187, 208, 0.03) 1px, transparent 1px);
+  background-size: 640px 360px, 64px 64px, 64px 64px;
+}
+
+.tq-hero-topo {
+  background-color: #111b23;
+  background-image:
+    radial-gradient(circle at 15% 18%, rgba(21, 159, 145, 0.14), transparent 44%),
+    radial-gradient(circle at 86% 24%, rgba(98, 187, 208, 0.1), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='440' viewBox='0 0 800 440'%3E%3Cg fill='none' stroke='%2362BBD0' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M-30 90 C120 40, 240 160, 410 110 C560 66, 650 30, 830 95'/%3E%3Cpath d='M-30 140 C130 95, 255 210, 425 160 C575 116, 665 82, 830 148'/%3E%3Cpath d='M-30 198 C145 152, 275 262, 445 215 C590 175, 685 142, 830 202'/%3E%3Cpath d='M-30 256 C155 210, 290 315, 465 268 C605 230, 700 205, 830 262'/%3E%3Cpath d='M-30 315 C165 274, 305 365, 485 322 C620 290, 710 265, 830 320'/%3E%3Cpath d='M-30 375 C175 340, 320 415, 505 376 C635 348, 725 330, 830 378'/%3E%3Ccircle cx='620' cy='160' r='82' stroke-opacity='0.07'/%3E%3Ccircle cx='620' cy='160' r='52' stroke-opacity='0.06'/%3E%3Ccircle cx='185' cy='310' r='96' stroke-opacity='0.05'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(to right, rgba(98, 187, 208, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(98, 187, 208, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 800px 440px, 56px 56px, 56px 56px;
+}
+
+/* Subtle glass header */
+.tq-header-glass {
+  background-color: rgba(17, 27, 35, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(168, 184, 190, 0.12);
+}
+
+/* Subtle entrance transition */
+@keyframes tqFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tq-fade-up {
+  animation: tqFadeUp 240ms ease-out both;
+}
+
+/* Deferred form validation styling */
+.tq-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: rgba(196, 93, 93, 0.85);
+  background-color: rgba(196, 93, 93, 0.1);
+}
+
+.tq-input:user-valid {
+  border-color: rgba(21, 159, 145, 0.65);
+}
+
+/* Accessible responsive data table container */
+.tq-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(480px, 70vh);
+  container-type: inline-size;
+}
+
+.tq-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.tq-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.tq-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tq-fade-up {
+    animation: none;
+  }
+}
+
+/* Print-friendly report output */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #142d4e !important;
+  }
+
+  .tq-no-print {
+    display: none !important;
+  }
+
+  .tq-print-surface {
+    background: #ffffff !important;
+    color: #142d4e !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+
+  .tq-print-surface * {
+    color: #142d4e !important;
+    background-color: transparent !important;
+  }
+}

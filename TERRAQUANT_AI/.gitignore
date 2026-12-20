@@ -1,0 +1,18 @@
+# Environment files & secrets (never commit)
+.env
+*.env
+!*.env.example
+backend/.env
+frontend/.env
+frontend/.env.local
+
+# Local runtime & dependencies
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+backend/terraquant_dev.db
+.env
+**/.env

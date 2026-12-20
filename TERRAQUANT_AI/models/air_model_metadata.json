@@ -1,0 +1,91 @@
+{
+  "modelName": "XGBRegressor",
+  "artifactFile": "tn_air_pm25_model.joblib",
+  "trainedAt": "2026-12-20T08:53:02.337962+00:00",
+  "target": "pm25",
+  "targetLabel": "Ambient PM2.5 Concentration (\u00b5g/m\u00b3)",
+  "unit": "\u00b5g/m\u00b3",
+  "features": [
+    "no2",
+    "so2",
+    "co",
+    "o3",
+    "nh3",
+    "at_c",
+    "rh_pct",
+    "ws_ms",
+    "bp_mmhg",
+    "month",
+    "dayofyear"
+  ],
+  "splitMethod": "Chronological split (train < 2025-07-01, test >= 2025-07-01)",
+  "leakagePrevention": "PM10 and CPCB AQI intentionally excluded; imputer fit only on training split.",
+  "datasetSource": "CPCB / TNPCB CAAQMS Daily Air Quality (Tamil Nadu, 2009\u20132026)",
+  "datasetOrigin": "public_verified",
+  "totalRowsUsed": 43515,
+  "trainRows": 34526,
+  "testRows": 8989,
+  "selectedMetrics": {
+    "mae_ug_m3": 13.27,
+    "rmse_ug_m3": 21.27,
+    "r2": 0.2346
+  },
+  "allModelEvaluations": {
+    "RandomForestRegressor": {
+      "mae_ug_m3": 13.36,
+      "rmse_ug_m3": 21.32,
+      "r2": 0.2308
+    },
+    "XGBRegressor": {
+      "mae_ug_m3": 13.27,
+      "rmse_ug_m3": 21.27,
+      "r2": 0.2346
+    }
+  },
+  "featureImportances": [
+    {
+      "feature": "bp_mmhg",
+      "importance": 0.1369
+    },
+    {
+      "feature": "dayofyear",
+      "importance": 0.1253
+    },
+    {
+      "feature": "month",
+      "importance": 0.1049
+    },
+    {
+      "feature": "co",
+      "importance": 0.0876
+    },
+    {
+      "feature": "at_c",
+      "importance": 0.0864
+    },
+    {
+      "feature": "no2",
+      "importance": 0.086
+    },
+    {
+      "feature": "nh3",
+      "importance": 0.0823
+    },
+    {
+      "feature": "rh_pct",
+      "importance": 0.0815
+    },
+    {
+      "feature": "o3",
+      "importance": 0.0793
+    },
+    {
+      "feature": "so2",
+      "importance": 0.0653
+    },
+    {
+      "feature": "ws_ms",
+      "importance": 0.0646
+    }
+  ]
+}

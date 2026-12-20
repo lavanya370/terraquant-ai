@@ -1,0 +1,210 @@
+{
+  "datasetOrigin": "sample_testing",
+  "disclaimer": "SYNTHETIC SAMPLE DATA FOR DEVELOPMENT AND TESTING ONLY. These records are NOT real-world CGWB, CPCB, or laboratory observations and must never be presented as verified measurements.",
+  "water": [
+    {
+      "id": "SMP-W-CHE-01",
+      "talukId": "tn-che-tiruvottiyur",
+      "stationName": "Sample Monitoring Point — North Coastal Well",
+      "lat": 13.1712,
+      "lon": 80.3045,
+      "sampledDate": "2026-10-18",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 6.2, "tds": 1480, "lead": 0.018, "arsenic": 0.012, "cadmium": 0.004, "mercury": 0.0012, "chromium": 0.062 }
+    },
+    {
+      "id": "SMP-W-CHE-02",
+      "talukId": "tn-che-tiruvottiyur",
+      "stationName": "Sample Monitoring Point — Canal Bank",
+      "lat": 13.1588,
+      "lon": 80.2912,
+      "sampledDate": "2026-06-14",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 6.4, "tds": 1290, "lead": 0.015, "arsenic": 0.009, "cadmium": 0.003, "mercury": 0.0009, "chromium": 0.048 }
+    },
+    {
+      "id": "SMP-W-CHE-03",
+      "talukId": "tn-che-guindy",
+      "stationName": "Sample Monitoring Point — Guindy Borewell",
+      "lat": 13.0102,
+      "lon": 80.2141,
+      "sampledDate": "2026-11-04",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 7.1, "tds": 640, "lead": 0.006, "arsenic": 0.004, "cadmium": 0.001, "mercury": 0.0004, "chromium": 0.022 }
+    },
+    {
+      "id": "SMP-W-RAN-01",
+      "talukId": "tn-ran-walajah",
+      "stationName": "Sample Monitoring Point — Industrial Corridor Well",
+      "lat": 12.9314,
+      "lon": 79.3585,
+      "sampledDate": "2026-10-22",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 6.0, "tds": 1840, "lead": 0.014, "arsenic": 0.008, "cadmium": 0.0032, "mercury": 0.0008, "chromium": 0.118 }
+    },
+    {
+      "id": "SMP-W-CBE-01",
+      "talukId": "tn-cbe-north",
+      "stationName": "Sample Monitoring Point — Tank Perimeter",
+      "lat": 11.0645,
+      "lon": 76.9682,
+      "sampledDate": "2026-10-09",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 7.4, "tds": 480, "lead": 0.004, "arsenic": 0.003, "cadmium": 0.0008, "mercury": 0.0002, "chromium": 0.014 }
+    },
+    {
+      "id": "SMP-W-TPR-01",
+      "talukId": "tn-tpr-north",
+      "stationName": "Sample Monitoring Point — River Stretch",
+      "lat": 11.1415,
+      "lon": 77.3490,
+      "sampledDate": "2026-11-01",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 8.7, "tds": 2150, "lead": 0.011, "arsenic": 0.007, "cadmium": 0.0022, "mercury": 0.0005, "chromium": 0.056 }
+    },
+    {
+      "id": "SMP-W-CUD-01",
+      "talukId": "tn-cud-cuddalore",
+      "stationName": "Sample Monitoring Point — Estuary Well",
+      "lat": 11.7412,
+      "lon": 79.7654,
+      "sampledDate": "2026-09-27",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 6.6, "tds": 1120, "lead": 0.009, "arsenic": 0.016, "cadmium": 0.0024, "mercury": 0.0014, "chromium": 0.031 }
+    },
+    {
+      "id": "SMP-W-TTK-01",
+      "talukId": "tn-ttk-thoothukudi",
+      "stationName": "Sample Monitoring Point — Coastal Groundwater",
+      "lat": 8.7715,
+      "lon": 78.1412,
+      "sampledDate": "2026-10-30",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 7.6, "tds": 1680, "lead": 0.012, "arsenic": 0.011, "cadmium": 0.0031, "mercury": 0.0007, "chromium": 0.029 }
+    },
+    {
+      "id": "SMP-W-MDU-01",
+      "talukId": "tn-mdu-east",
+      "stationName": "Sample Monitoring Point — Vaigai Corridor Well",
+      "lat": 9.9420,
+      "lon": 78.1610,
+      "sampledDate": "2026-10-15",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 7.2, "tds": 520, "lead": 0.005, "arsenic": 0.003, "cadmium": 0.0009, "mercury": 0.0003, "chromium": 0.016 }
+    }
+  ],
+  "soil": [
+    {
+      "id": "SMP-S-CHE-01",
+      "talukId": "tn-che-tiruvottiyur",
+      "stationName": "Sample Soil Plot — Industrial Fringe",
+      "lat": 13.1680,
+      "lon": 80.2960,
+      "sampledDate": "2026-10-19",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 5.6, "lead": 92.0, "arsenic": 14.5, "cadmium": 2.1, "mercury": 1.8, "chromium": 78.0 }
+    },
+    {
+      "id": "SMP-S-RAN-01",
+      "talukId": "tn-ran-walajah",
+      "stationName": "Sample Soil Plot — Buffer Belt",
+      "lat": 12.9235,
+      "lon": 79.3710,
+      "sampledDate": "2026-10-23",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 5.4, "lead": 76.0, "arsenic": 10.2, "cadmium": 1.7, "mercury": 1.2, "chromium": 112.0 }
+    },
+    {
+      "id": "SMP-S-CBE-01",
+      "talukId": "tn-cbe-north",
+      "stationName": "Sample Soil Plot — Peri-Urban Farmland",
+      "lat": 11.0575,
+      "lon": 76.9532,
+      "sampledDate": "2026-10-11",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 6.8, "lead": 34.0, "arsenic": 5.8, "cadmium": 0.6, "mercury": 0.3, "chromium": 32.0 }
+    },
+    {
+      "id": "SMP-S-TPR-01",
+      "talukId": "tn-tpr-north",
+      "stationName": "Sample Soil Plot — Agricultural Edge",
+      "lat": 11.1322,
+      "lon": 77.3360,
+      "sampledDate": "2026-11-02",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 7.9, "lead": 54.0, "arsenic": 8.6, "cadmium": 1.2, "mercury": 0.6, "chromium": 69.0 }
+    },
+    {
+      "id": "SMP-S-CUD-01",
+      "talukId": "tn-cud-cuddalore",
+      "stationName": "Sample Soil Plot — Coastal Marsh Border",
+      "lat": 11.7530,
+      "lon": 79.7765,
+      "sampledDate": "2026-09-28",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 5.8, "lead": 62.0, "arsenic": 13.8, "cadmium": 1.5, "mercury": 1.1, "chromium": 49.0 }
+    },
+    {
+      "id": "SMP-S-MDU-01",
+      "talukId": "tn-mdu-east",
+      "stationName": "Sample Soil Plot — Paddy Buffer",
+      "lat": 9.9360,
+      "lon": 78.1705,
+      "sampledDate": "2026-10-16",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "ph": 6.9, "lead": 28.0, "arsenic": 4.9, "cadmium": 0.5, "mercury": 0.2, "chromium": 26.0 }
+    }
+  ],
+  "air": [
+    {
+      "id": "SMP-A-CHE-01",
+      "talukId": "tn-che-tiruvottiyur",
+      "stationName": "Sample Air Station — North Industrial",
+      "lat": 13.1620,
+      "lon": 80.3025,
+      "sampledDate": "2026-11-12",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "pm25": 78.0, "pm10": 146.0, "no2": 52.0, "so2": 26.0, "co": 1.4, "o3": 48.0 }
+    },
+    {
+      "id": "SMP-A-CHE-02",
+      "talukId": "tn-che-guindy",
+      "stationName": "Sample Air Station — Guindy Junction",
+      "lat": 13.0085,
+      "lon": 80.2238,
+      "sampledDate": "2026-11-12",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "pm25": 48.0, "pm10": 92.0, "no2": 44.0, "so2": 14.0, "co": 0.9, "o3": 42.0 }
+    },
+    {
+      "id": "SMP-A-CBE-01",
+      "talukId": "tn-cbe-north",
+      "stationName": "Sample Air Station — Urban North",
+      "lat": 11.0600,
+      "lon": 76.9580,
+      "sampledDate": "2026-11-12",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "pm25": 38.0, "pm10": 74.0, "no2": 28.0, "so2": 9.0, "co": 0.7, "o3": 36.0 }
+    },
+    {
+      "id": "SMP-A-TTK-01",
+      "talukId": "tn-ttk-thoothukudi",
+      "stationName": "Sample Air Station — Port Corridor",
+      "lat": 8.7602,
+      "lon": 78.1495,
+      "sampledDate": "2026-11-12",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "pm25": 98.0, "pm10": 182.0, "no2": 58.0, "so2": 42.0, "co": 1.6, "o3": 51.0 }
+    },
+    {
+      "id": "SMP-A-MDU-01",
+      "talukId": "tn-mdu-east",
+      "stationName": "Sample Air Station — East Ring",
+      "lat": 9.9405,
+      "lon": 78.1635,
+      "sampledDate": "2026-11-12",
+      "source": "Sample / Testing Dataset (Not Verified)",
+      "parameters": { "pm25": 42.0, "pm10": 84.0, "no2": 32.0, "so2": 11.0, "co": 0.8, "o3": 38.0 }
+    }
+  ]
+}
